@@ -1,0 +1,324 @@
+/* ================================================================
+   TITAN GASES – Dashboard Styles
+   ================================================================ */
+
+/* ===== Unified dashboard palette ===== */
+:root {
+    --p: var(--brand-navy);
+    --p-light: var(--navy-700);
+    --s: var(--brand-gold-dark);
+    --a: var(--brand-gold);
+    --gl: rgba(250, 247, 242, 0.96);
+    --bd: rgba(11, 20, 32, 0.10);
+    --mu: var(--slate-500);
+    --er: var(--red);
+    --transition: var(--dur-fast) var(--ease);
+}
+
+:root[data-theme="dark"] {
+    --gl: rgba(24, 40, 60, 0.96);
+    --bd: rgba(250, 247, 242, 0.10);
+    --mu: var(--slate-300);
+}
+
+/* ===== Login Overlay ===== */
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(600px 400px at 20% 30%, rgba(214, 168, 95, 0.30), transparent),
+        radial-gradient(600px 400px at 80% 70%, rgba(169, 119, 50, 0.28), transparent),
+        rgba(10, 26, 47, 0.96);
+    backdrop-filter: blur(16px);
+    overflow-y: auto;
+}
+
+.login-overlay.active {
+    display: grid;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--gl);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--bd);
+    border-radius: 28px;
+    padding: 36px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+    animation: fadeUp 0.5s both;
+}
+
+.login-card h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.login-card .sub {
+    color: var(--mu);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.error-msg {
+    color: var(--er);
+    font-size: 13px;
+    min-height: 22px;
+    margin: 6px 0;
+}
+
+/* ===== Dashboard Layout ===== */
+.dash {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: var(--p);
+    color: #F3EEE5;
+    padding: 16px 12px;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--p-light) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--p-light);
+    border-radius: 4px;
+}
+
+.sidebar .logo {
+    color: #fff;
+    margin-bottom: 24px;
+    padding: 0 10px;
+    font-size: 18px;
+}
+
+.sidebar h4 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #F3EEE5;
+    margin: 18px 12px 6px;
+    font-weight: 700;
+}
+
+.sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 13.5px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    text-align: start;
+    transition: all var(--transition);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sidebar button.on {
+    background: linear-gradient(135deg, var(--s), var(--a));
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(214, 168, 95, 0.28);
+}
+
+.sidebar svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    margin-inline-end: auto;
+    color: #F3EEE5;
+}
+
+.dash-page {
+    display: none;
+}
+
+.dash-page.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Charts ===== */
+.chart-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 2fr 1fr;
+    margin-top: 20px;
+}
+
+.chart-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #A8B0B8;
+}
+
+/* ===== Unified dashboard surface polish ===== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card.kpi,
+.main-content .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--fg);
+}
+
+:root[data-theme="dark"] .main-content {
+    --bg: var(--navy-900);
+    --bg-elevated: var(--navy-700);
+    --border: rgba(250, 247, 242, .08);
+}
+
+.kpi {
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    inset-inline-end: -36px;
+    bottom: -48px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+}
+
+.kpi-value {
+    color: var(--accent);
+    font-weight: 900;
+}
+
+.kpi-label {
+    color: var(--fg-muted);
+}
+
+.table-wrap {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--bg-alt);
+    color: var(--fg);
+}
+
+td {
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-muted);
+}
+
+.status,
+.badge,
+.trend {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(214, 168, 95, .22);
+}
+
+@media (max-width: 900px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.login-overlay,
+.login-card,
+.dash,
+.sidebar,
+.main-content,
+.main-content .card,
+.card.kpi,
+.table-wrap,
+th,
+td {
+    background-color: #0B1420;
+}
+
+.login-card,
+.main-content .card,
+.card.kpi,
+.table-wrap {
+    border-color: rgba(250, 247, 242, 0.10);
+}

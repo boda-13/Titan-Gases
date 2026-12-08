@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="description"
+            content="طلب عرض سعر أو تعبئة من TITAN GASES – املأ النموذج وسنرد عليك.">
+        <title>TITAN GASES – طلب عرض سعر</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/components.css">
+        <link rel="stylesheet" href="css/site.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+    <body data-page="quote">
+
+        <nav class="nav" id="mainNav"></nav>
+
+        <main>
+
+            <section class="page-header-hero">
+                <div class="container">
+                    <h1>طلب عرض سعر / تعبئة</h1>
+                    <p>املأ البيانات وسنرد عليك خلال ساعات العمل.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="quote-grid">
+                        <!-- FORM -->
+                        <div class="card">
+                            <form id="quoteForm" onsubmit="submitQuote(event)">
+                                <h2 class="section-title-sm mb-2">بيانات
+                                    الطلب</h2>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>الاسم <span
+                                                class="required">*</span></label>
+                                        <input id="quoteName" required
+                                            placeholder="اسمك أو اسم الشركة">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الهاتف <span
+                                                class="required">*</span></label>
+                                        <input type="tel" id="quotePhone"
+                                            required placeholder="01xxxxxxxxx">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>البريد الإلكتروني</label>
+                                        <input type="email" id="quoteEmail"
+                                            placeholder="email@example.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الغاز المطلوب</label>
+                                        <select id="quoteGas">
+                                            <option>نيتروجين (N₂)</option>
+                                            <option>أرجون (Ar)</option>
+                                            <option>ثاني أكسيد الكربون
+                                                (CO₂)</option>
+                                            <option>غاز آخر</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الكمية المطلوبة (كجم)</label>
+                                        <input id="quoteQty" type="number"
+                                            min="1" placeholder="مثال: 50">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>هل لديك أسطوانة؟</label>
+                                        <select id="quoteOwnCyl">
+                                            <option value="no">لا – سأستخدم
+                                                أسطوانات المصنع</option>
+                                            <option value="yes">نعم – سأحضر
+                                                أسطوانتي للتعبئة</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>نوع الخدمة</label>
+                                        <select id="quoteService">
+                                            <option>تعبئة أسطوانة</option>
+                                            <option>تعبئة بالتنك</option>
+                                            <option>توصيل</option>
+                                            <option>استفسار عام</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الموقع (للتوصيل)</label>
+                                        <input id="quoteLocation"
+                                            placeholder="المدينة / الحي">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>الفرع المطلوب</label>
+                                        <select id="quoteBranch">
+                                            <option value="القاهرة">الفرع الأول
+                                                – القاهرة</option>
+                                            <option value="6 أكتوبر">الفرع
+                                                الثاني – 6 أكتوبر</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>ملاحظات</label>
+                                    <textarea id="quoteNotes" rows="4"
+                                        placeholder="أي تفاصيل إضافية عن طلبك..."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn block">
+                                    <svg class="i" viewBox="0 0 24 24"><path
+                                            d="M22 2L11 13M22 2l-7 20-4-9-9-4z" /></svg>
+                                    إرسال الطلب
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- SIDE INFO -->
+                        <div>
+                            <div class="card contact-side">
+                                <h3>تواصل مباشر</h3>
+                                <p class="text-muted mb-2">تفضل بالتواصل عبر أي
+                                    وسيلة:</p>
+                                <ul class="contact-list">
+                                    <li>
+                                        <span class="contact-icon">📞</span>
+                                        <div><strong>الهاتف</strong><br><a
+                                                href="tel:+201000000000">0100
+                                                000 0000</a></div>
+                                    </li>
+                                    <li>
+                                        <span class="contact-icon">💬</span>
+                                        <div><strong>واتساب</strong><br><a
+                                                href="https://wa.me/201000000000"
+                                                target="_blank">مراسلة
+                                                فورية</a></div>
+                                    </li>
+                                    <li>
+                                        <span class="contact-icon">✉️</span>
+                                        <div><strong>البريد</strong><br><a
+                                                href="mailto:info@titangases.com">info@titangases.com</a></div>
+                                    </li>
+                                    <li>
+                                        <span class="contact-icon">📍</span>
+                                        <div><strong>موقع
+                                                الفرعين</strong><br>القاهرة · 6
+                                            أكتوبر</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="card mt-2">
+                                <h3>لماذا تختارنا؟</h3>
+                                <ul class="why-list mt-2">
+                                    <li>✓ رد سريع خلال ساعات</li>
+                                    <li>✓ أسعار تنافسية</li>
+                                    <li>✓ تعبئة بالكيلو دقيقة</li>
+                                    <li>✓ فحص سلامة مجاني</li>
+                                    <li>✓ توصيل داخل القاهرة</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer" id="mainFooter"></footer>
+        <div id="toast"></div>
+
+        <script src="js/icons.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/settings.js"></script>
+        <script src="js/layout.js"></script>
+        <script src="js/site.js"></script>
+    </body>
+</html>
